@@ -8,4 +8,8 @@ const sentence =
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
+// Guard the one-sentence rule locally: exactly one full stop, at the end.
+if (!sentence.endsWith('.') || sentence.slice(0, -1).includes('.')) {
+  throw new Error('entry must be exactly one sentence');
+}
 writeFileSync(join(out, 'entry.txt'), sentence, 'utf8');

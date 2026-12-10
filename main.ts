@@ -4,12 +4,15 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const sentence =
-  "Give every badge holder one free 'streak shield' invite link each week that mints the friend's badge on claim and only unlocks the shield after both of them check in on three of the next seven days, turning each new mint into a paired daily habit instead of a one-off claim.";
+  "Give each badge holder one weekly invite whose friend mints only after both check in on three of the next seven days, so every new badge starts as a shared daily streak.";
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
-// Guard the one-sentence rule locally: exactly one full stop, at the end.
+// Guard the gate locally: one sentence, and within the 240-character cap.
 if (!sentence.endsWith('.') || sentence.slice(0, -1).includes('.')) {
   throw new Error('entry must be exactly one sentence');
+}
+if (sentence.length < 1 || sentence.length > 240) {
+  throw new Error('entry must be 1 to 240 characters');
 }
 writeFileSync(join(out, 'entry.txt'), sentence, 'utf8');
